@@ -1,0 +1,359 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+ifstream fin("in.in");
+ofstream fout("out.out");
+
+
+void depl(int d)
+{
+    int absd=abs(d);
+    if (d>0)
+    {
+        int val=5;
+        if (absd>=8)
+        {
+            for (int i=1; i<=4; i++)
+                fout << val-- << " ";
+            for (int i=1; i<=absd-8; i++)
+                fout << val << " ";
+            val++;
+            for (int i=1; i<=4; i++)
+                fout << val++ << " ";
+        }
+        else
+        {
+            for (int i=1; i<=absd/2; i++)
+                fout << val-- << " ";
+            if (absd%2==1)
+                fout << val << " ";
+            val++;
+            for (int i=1; i<=absd/2; i++)
+                fout << val++ << " ";
+        }
+    }
+    else if (d<0)
+    {
+        int val=-5;
+        if (absd>=8)
+        {
+            for (int i=1; i<=4; i++)
+                fout << val++ << " ";
+            for (int i=1; i<=absd-8; i++)
+                fout << val << " ";
+            val--;
+            for (int i=1; i<=4; i++)
+                fout << val-- << " ";
+        }
+        else
+        {
+            for (int i=1; i<=absd/2; i++)
+                fout << val++ << " ";
+            if (absd%2==1)
+                fout << val << " ";
+            val--;
+            for (int i=1; i<=absd/2; i++)
+                fout << val-- << " ";
+        }
+    }
+}
+
+int sumd(int d)
+{
+    int sum=0;
+    int absd=abs(d);
+    if (d>0)
+    {
+        int val=5;
+        if (absd>=8)
+        {
+            for (int i=1; i<=4; i++)
+            {
+                sum+=val;
+                val--;
+            }
+            for (int i=1; i<=absd-8; i++)
+            sum+=val;
+            val++;
+            for (int i=1; i<=4; i++)
+            {
+                sum+=val;
+                val++;
+            }
+        }
+        else
+        {
+            for (int i=1; i<=absd/2; i++)
+            {
+                sum+=val;
+                val--;
+            }
+            sum+=val;
+            val++;
+            for (int i=1; i<=absd/2; i++)
+            {
+                sum+=val;
+                val++;
+            }
+        }
+    }
+    else if (d<0)
+    {
+        int val=-5;
+        if (absd>=8)
+        {
+            for (int i=1; i<=4; i++)
+            {
+                sum+=val;
+                val++;
+            }
+            for (int i=1; i<=absd-8; i++)
+                sum+=val;
+            val--;
+            for (int i=1; i<=4; i++)
+            {
+                sum+=val;
+                val--;
+            }
+        }
+        else
+        {
+            for (int i=1; i<=absd/2; i++)
+            {
+                sum+=val;
+                val++;
+            }
+            if (absd%2==1)
+                sum+=val;
+            val--;
+            for (int i=1; i<=absd/2; i++)
+            {
+                sum+=val;
+                val--;
+            }
+        }
+    }
+    return abs(sum);
+}
+
+int main()
+{
+    int N;
+    fin >> N;
+    for (int o=1; o<=N; o++)
+    {
+        int xa,ya,xd,yd,t;
+        fin >> xd >> yd >> t >> xa >> ya;
+        bool nstsus=0,ndrsus=0,nstjos=0,ndrjos=0;
+        bool dstsus=0,ddrsus=0,dstjos=0,ddrjos=0;
+        if (0>xa+2)
+        {
+            ndrsus=1;
+            ndrjos=1;
+        }
+        if (0<xa-2)
+        {
+            nstsus=1;
+            nstjos=1;
+        }
+        if (0>ya+2)
+        {
+            nstsus=1;
+            ndrsus=1;
+        }
+        if (0<ya-2)
+        {
+            nstjos=1;
+            ndrjos=1;
+        }
+        //----------------
+        if (xd>xa+2)
+        {
+            ddrsus=1;
+            ddrjos=1;
+        }
+        if (xd<xa-2)
+        {
+            dstsus=1;
+            dstjos=1;
+        }
+        if (yd>ya+2)
+        {
+            dstsus=1;
+            ddrsus=1;
+        }
+        if (yd<ya-2)
+        {
+            dstjos=1;
+            ddrjos=1;
+        }
+        fout << 0 << " ";
+        if (nstjos==1 && dstjos==1)
+        {
+            depl(xa-3);
+            if (sumd(xa-3)<sumd(ya-3))
+                for (int i=1;i<=sumd(ya-3)-sumd(xa-3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(xd-xa+3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //----------
+            depl(ya-3);
+            if (sumd(ya-3)<sumd(xa-3))
+                for (int i=1;i<=sumd(xa-3)-sumd(ya-3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(yd-ya+3);
+        }
+        else if (nstsus==1 && dstsus==1)
+        {
+            depl(xa-3);
+            if (sumd(xa-3)<sumd(ya+3))
+                for (int i=1;i<=sumd(ya+3)-sumd(xa-3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(xd-xa+3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //----------
+            depl(ya+3);
+            if (sumd(ya+3)<sumd(xa-3))
+                for (int i=1;i<=sumd(xa-3)-sumd(ya+3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(yd-ya-3);
+        }
+        else if (ndrjos==1 && ddrjos==1)
+        {
+            depl(xa+3);
+            if (sumd(xa+3)<sumd(ya-3))
+                for (int i=1;i<=sumd(ya-3)-sumd(xa+3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(xd-xa-3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //----------
+            depl(ya-3);
+            if (sumd(ya-3)<sumd(xa+3))
+                for (int i=1;i<=sumd(xa+3)-sumd(ya-3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(yd-ya+3);
+        }
+        else if (ndrsus==1 && ddrsus==1)
+        {
+            depl(xa+3);
+            if (sumd(xa+3)<sumd(ya+3))
+                for (int i=1;i<=sumd(ya+3)-sumd(xa+3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(xd-xa-3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //----------
+            depl(ya+3);
+            if (sumd(ya+3)<sumd(xa+3))
+                for (int i=1;i<=sumd(xa+3)-sumd(ya+3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(yd-ya-3);
+        }
+        else if (xd<xa-2 && 0>xa+2)
+        {
+            depl(xa+3);
+            if (sumd(xa+3)<sumd(ya+3))
+                for (int i=1;i<=sumd(ya+3)-sumd(xa+3);i++)
+                    fout << 0 << " ";
+            depl(-6);
+            fout << 0 << " ";
+            depl(xd-xa+3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //-----------
+            depl(ya+3);
+            if (sumd(ya+3)<sumd(xa+3))
+                for (int i=1;i<=sumd(xa+3)-sumd(ya+3);i++)
+                    fout << 0 << " ";
+            for (int i=1;i<=24;i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(yd-ya-3);
+        }
+        else if (0<xa-2 && xd>xa+2)
+        {
+            depl(xa-3);
+            if (sumd(xa-3)<sumd(ya+3))
+                for (int i=1;i<=sumd(ya+3)-sumd(xa-3);i++)
+                    fout << 0 << " ";
+            depl(6);
+            fout << 0 << " ";
+            depl(xd-xa-3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //-----------
+            depl(ya+3);
+            if (sumd(ya+3)<sumd(xa+3))
+                for (int i=1;i<=sumd(xa-3)-sumd(ya+3);i++)
+                    fout << 0 << " ";
+            for (int i=1;i<=24;i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            depl(yd-ya-3);
+        }
+        else if (yd<ya-2 && 0>ya+2)
+        {
+            depl(xa+3);
+            if (sumd(xa+3)<sumd(ya+3))
+                for (int i=1;i<=sumd(ya+3)-sumd(xa+3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            for (int i=1;i<=24;i++)
+                    fout << 0 << " ";
+            depl(xd-xa-3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //-----------
+            depl(ya+3);
+            if (sumd(ya+3)<sumd(xa+3))
+                for (int i=1;i<=sumd(xa+3)-sumd(ya+3);i++)
+                    fout << 0 << " ";
+            depl(-6);
+            fout << 0 << " ";
+            depl(yd-ya+3);
+        }
+        else if (0<ya-2 && yd>ya+2)
+        {
+            depl(xa+3);
+            if (sumd(xa+3)<sumd(ya-3))
+                for (int i=1;i<=sumd(ya-3)-sumd(xa+3);i++)
+                    fout << 0 << " ";
+            fout << 0 << " ";
+            for (int i=1;i<=24;i++)
+                    fout << 0 << " ";
+            depl(xd-xa-3);
+            fout << 0 << " ";
+            fout << "\n";
+            fout << 0 << " ";
+            //-----------
+            depl(ya-3);
+            if (sumd(ya-3)<sumd(xa+3))
+                for (int i=1;i<=sumd(xa+3)-sumd(ya-3);i++)
+                    fout << 0 << " ";
+            depl(+6);
+            fout << 0 << " ";
+            depl(yd-ya-3);
+        }
+        fout << 0 << "\n\n";
+
+    }
+    return 0;
+}
